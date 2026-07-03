@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eleven Coats, One Court — GreenSet Surface Study</title>
+<meta name="description" content="A GreenSet colour study for an indoor tennis court in the Loiret (45): eleven two-tone resurfacing options shown on the real court.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --graphite:#15100c;        /* dark run-off surround tone */
+    --graphite-2:#1e2a26;
+    --panel:#141917;
+    --panel-2:#1a201d;
+    --chalk:#eef1ea;           /* court-line white */
+    --muted:#8b968d;
+    --hair:rgba(238,241,234,.12);
+    --hair-strong:rgba(238,241,234,.22);
+    --accent:#2f8fd8;          /* GreenSet sport blue, brightened for UI */
+    --radius:4px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--graphite);color:var(--chalk);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+
+  /* ---- Header ---- */
+  header{border-bottom:1px solid var(--hair);padding:44px 0 40px;position:relative;overflow:hidden}
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--muted);margin:0 0 18px;
+  }
+  .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:44px;align-items:center}
+  h1{
+    font-family:"Oswald",sans-serif;font-weight:600;text-transform:uppercase;
+    font-size:clamp(38px,7vw,86px);line-height:.94;letter-spacing:.005em;margin:0;
+  }
+  h1 .stroke{color:transparent;-webkit-text-stroke:1.4px var(--chalk)}
+  .lede{color:var(--muted);font-size:16px;line-height:1.6;max-width:52ch;margin:20px 0 0}
+  .meta{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
+  .meta div{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted)}
+  .meta b{display:block;font-family:"Oswald",sans-serif;font-weight:600;font-size:26px;color:var(--chalk);letter-spacing:.02em}
+  .hero-court{border:1px solid var(--hair-strong);border-radius:var(--radius);overflow:hidden;background:#000}
+  .hero-court svg{display:block;width:100%;height:auto}
+  .hero-cap{
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);
+    padding:10px 12px;border-top:1px solid var(--hair);display:flex;justify-content:space-between;gap:10px;
+  }
+
+  /* ---- Legend bar ---- */
+  .legend{
+    display:flex;align-items:center;gap:22px;flex-wrap:wrap;
+    padding:18px 0;border-bottom:1px solid var(--hair);color:var(--muted);
+    font-size:13px;
+  }
+  .legend .key{display:flex;align-items:center;gap:9px}
+  .swatch-mini{width:22px;height:16px;border-radius:2px;border:1px solid var(--hair-strong);position:relative}
+  .swatch-mini i{position:absolute;inset:3px;border-radius:1px}
+
+  /* ---- Grid ---- */
+  main{padding:34px 0 72px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+  .card{
+    background:var(--panel);border:1px solid var(--hair);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .18s ease,border-color .18s ease;
+  }
+  .card:hover{transform:translateY(-3px);border-color:var(--hair-strong)}
+  figure{margin:0;position:relative;aspect-ratio:4/3;background:#0a0d0b}
+  figure .schematic{position:absolute;inset:0}
+  figure .schematic svg{width:100%;height:100%;display:block}
+  figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .num{
+    position:absolute;top:0;left:0;z-index:2;
+    font-family:"Oswald",sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;
+    background:var(--chalk);color:#101312;padding:5px 10px;border-bottom-right-radius:var(--radius);
+  }
+  .pending{
+    position:absolute;bottom:8px;right:8px;z-index:2;
+    font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;
+    color:var(--chalk);background:rgba(0,0,0,.55);padding:3px 7px;border-radius:2px;text-transform:uppercase;
+  }
+  .card .body{padding:15px 16px 17px}
+  .title{font-family:"Oswald",sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.03em;font-size:16px;margin:0 0 13px}
+  .rows{display:flex;flex-direction:column;gap:9px}
+  .row{display:flex;align-items:center;gap:11px}
+  .dot{width:24px;height:24px;border-radius:3px;border:1px solid var(--hair-strong);flex:0 0 auto}
+  .role{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);width:62px;flex:0 0 auto}
+  .cname{font-size:13.5px;flex:1;min-width:0}
+  .hex{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+
+  footer{border-top:1px solid var(--hair);padding:28px 0 60px;color:var(--muted);font-size:12.5px;line-height:1.6}
+  footer .wrap{max-width:70ch}
+  code{font-family:"IBM Plex Mono",monospace;background:var(--panel-2);padding:1px 6px;border-radius:3px;color:var(--chalk);font-size:12px}
+
+  @media(max-width:760px){
+    .hero{grid-template-columns:1fr;gap:28px}
+    header{padding:34px 0 30px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">GreenSet surface study · Loiret&nbsp;(45)</p>
+      <h1>Eleven coats,<br><span class="stroke">one court.</span></h1>
+      <p class="lede">The same indoor club court, resurfaced eleven ways in GreenSet palette colours — one tone for the playing area, one for the run-off. Every tile pairs the real photo with a top-down schematic of the two colours, so the intent reads even at a glance.</p>
+      <div class="meta">
+        <div><b>11</b>combinations</div>
+        <div><b>2</b>zones each</div>
+        <div><b>20</b>GreenSet colours</div>
+      </div>
+    </div>
+    <div class="hero-court" id="hero"></div>
+  </div>
+</header>
+
+<div class="wrap legend">
+  <span>Reading the schematic:</span>
+  <span class="key"><span class="swatch-mini"><i style="background:#4a4a4a"></i></span> outer = run-off surround</span>
+  <span class="key"><span class="swatch-mini" style="background:#4a4a4a"><i style="background:#8a8a8a"></i></span> inner = playing surface</span>
+  <span style="margin-left:auto;color:var(--muted)">Tones use a texture-preserving blend — realistic, not flat swatch values.</span>
+</div>
+
+<main>
+  <div class="wrap"><div class="grid" id="grid"></div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Photo renders are stored locally in <code>/images</code>. If a tile shows only the schematic, its render hasn't been added yet — run <code>./download-images.sh</code> (see the README) to fetch them. Hex chips are true GreenSet swatch values; the photographs use a lighting-aware blend, so screen tones carry the court's real light rather than matching the swatches pixel-for-pixel.
+  </div>
+</footer>
+
+<script>
+const items = [
+  {file:"01.png", court:["Sport Light Blue","#297ECB"], surround:["Apple Green","#2E782E"]},
+  {file:"02.png", court:["Lavender","#6A4FAC"], surround:["Sport Light Blue","#297ECB"]},
+  {file:"03.png", court:["Miami Purple","#5C1B59"], surround:["True Blue","#1D608F"]},
+  {file:"04.png", court:["Dark Red","#772C20"], surround:["Intermediate Grey","#75787A"]},
+  {file:"05.png", court:["Light Blue","#4990C1"], surround:["Intermediate Grey","#75787A"]},
+  {file:"06.png", court:["Light Blue","#4990C1"], surround:["True Blue","#1D608F"]},
+  {file:"07.png", court:["Light Blue","#4990C1"], surround:["Sport Dark Blue","#192939"]},
+  {file:"08.png", court:["Master Purple","#5B396D"], surround:["Sport Dark Blue","#192939"]},
+  {file:"09.png", court:["Light Green","#25662D"], surround:["Sport Dark Blue","#192939"]},
+  {file:"10.png", court:["Dark Green","#234A38"], surround:["Sport Dark Blue","#192939"]},
+  {file:"11.png", court:["Light Terracota","#8A4227"], surround:["Sport Dark Blue","#192939"]},
+];
+
+// Top-down tennis court schematic. surround = outer fill, court = inner playing rect, chalk = line colour.
+function courtSVG(court, surround){
+  const c = "#eef1ea", sw = 1.6;
+  return `<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <rect width="200" height="150" fill="${surround}"/>
+    <rect x="26" y="16" width="148" height="118" fill="${court}"/>
+    <g fill="none" stroke="${c}" stroke-width="${sw}">
+      <rect x="26" y="16" width="148" height="118"/>
+      <line x1="44" y1="16" x2="44" y2="134"/>
+      <line x1="156" y1="16" x2="156" y2="134"/>
+      <line x1="26" y1="75" x2="174" y2="75" stroke-width="${sw*1.5}"/>
+      <line x1="44" y1="45" x2="156" y2="45"/>
+      <line x1="44" y1="105" x2="156" y2="105"/>
+      <line x1="100" y1="45" x2="100" y2="105"/>
+      <line x1="100" y1="16" x2="100" y2="22"/>
+      <line x1="100" y1="128" x2="100" y2="134"/>
+    </g>
+  </svg>`;
+}
+
+// Hero uses the first combination as the characteristic opener.
+const heroEl = document.getElementById("hero");
+const h = items[0];
+heroEl.innerHTML = courtSVG(h.court[1], h.surround[1]) +
+  `<div class="hero-cap"><span>Shown: ${h.court[0]} court · ${h.surround[0]} surround</span><span>#01</span></div>`;
+
+const grid = document.getElementById("grid");
+items.forEach((it,i)=>{
+  const n = String(i+1).padStart(2,"0");
+  const card = document.createElement("article");
+  card.className = "card";
+  card.innerHTML = `
+    <figure>
+      <span class="num">${n}</span>
+      <div class="schematic">${courtSVG(it.court[1], it.surround[1])}</div>
+      <img loading="lazy" alt="Court resurfaced: ${it.court[0]} playing area, ${it.surround[0]} surround"
+           src="images/${it.file}"
+           onload="this.closest('figure').querySelector('.pending')?.remove()"
+           onerror="this.remove()">
+      <span class="pending">render pending</span>
+    </figure>
+    <div class="body">
+      <h3 class="title">${it.court[0]} <span style="color:var(--muted)">/</span> ${it.surround[0]}</h3>
+      <div class="rows">
+        <div class="row"><span class="dot" style="background:${it.court[1]}"></span><span class="role">Court</span><span class="cname">${it.court[0]}</span><span class="hex">${it.court[1]}</span></div>
+        <div class="row"><span class="dot" style="background:${it.surround[1]}"></span><span class="role">Surround</span><span class="cname">${it.surround[0]}</span><span class="hex">${it.surround[1]}</span></div>
+      </div>
+    </div>`;
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>
